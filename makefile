@@ -46,4 +46,4 @@ lint:
 deploy: clean build
 	@echo "🚀 Deploying to AWS..."
 	@cd terraform/envs/dev && terraform apply -auto-approve
-	@echo "✅ Deployment complete!"
+	@echo "✅ Deployment completed"
