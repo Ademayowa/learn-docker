@@ -4,8 +4,8 @@ import (
 	"context"
 	"log"
 
-	"github.com/Ademayowa/learn-terraform/db"
-	"github.com/Ademayowa/learn-terraform/routes"
+	"github.com/Ademayowa/learn-docker/db"
+	"github.com/Ademayowa/learn-docker/routes"
 
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"

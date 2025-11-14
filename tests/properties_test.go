@@ -9,8 +9,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Ademayowa/learn-terraform/db"
-	"github.com/Ademayowa/learn-terraform/routes"
+	"github.com/Ademayowa/learn-docker/db"
+	"github.com/Ademayowa/learn-docker/routes"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 	"github.com/gin-gonic/gin"

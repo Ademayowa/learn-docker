@@ -3,7 +3,7 @@ package routes
 import (
 	"net/http"
 
-	"github.com/Ademayowa/learn-terraform/models"
+	"github.com/Ademayowa/learn-docker/models"
 	"github.com/gin-gonic/gin"
 )
 

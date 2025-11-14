@@ -1,11 +1,11 @@
-module github.com/Ademayowa/learn-terraform
+module github.com/Ademayowa/learn-docker
 
 go 1.25.0
 
 require (
 	github.com/aws/aws-lambda-go v1.50.0
 	github.com/aws/aws-sdk-go-v2/config v1.31.17
-	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.52.4
+	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.52.6
 	github.com/awslabs/aws-lambda-go-api-proxy v0.16.2
 	github.com/gin-gonic/gin v1.11.0
 	github.com/google/uuid v1.6.0
