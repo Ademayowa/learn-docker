@@ -5,21 +5,51 @@ on:
     branches: [main]
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Lambda with Docker
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          target: builder
+          push: false
+          load: true
+          tags: lambda-builder:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Extract Lambda zip
+        run: |
+          mkdir -p build
+          docker create --name temp-container lambda-builder:latest
+          docker cp temp-container:/app/build/lambda.zip build/lambda.zip
+          docker rm temp-container
+
+      - name: Upload Lambda artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lambda-prod
+          path: build/lambda.zip
+          retention-days: 30
+
   deploy:
+    needs: [build]
     runs-on: ubuntu-latest
     environment: production
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Go
-        uses: actions/setup-go@v5
+      - name: Download Lambda artifact
+        uses: actions/download-artifact@v4
         with:
-          go-version: '1.25'
-
-      - name: Build Lambda
-        run: |
-          chmod +x build.sh
-          ./build.sh
+          name: lambda-prod
+          path: build
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -36,9 +66,9 @@ jobs:
         working-directory: terraform/envs/prod
 
       - name: Terraform Plan
-        run: terraform plan
+        run: terraform plan -out=tfplan
         working-directory: terraform/envs/prod
 
       - name: Terraform Apply
-        run: terraform apply -auto-approve
+        run: terraform apply -auto-approve tfplan
         working-directory: terraform/envs/prod
